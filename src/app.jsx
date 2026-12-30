@@ -42,6 +42,7 @@ export default function App() {
   const [searchText, setSearchText] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedSorting, setSelectedSorting] = useState("default");
+  const [inStockOnly, setInStockOnly] = useState(false);
 
   useEffect(() => {
     async function getData() {
@@ -76,6 +77,7 @@ export default function App() {
     setSearchText("");
     setSelectedCategory("all");
     setSelectedSorting("default");
+    setInStockOnly(false);
   };
 
   const categories = [...new Set(products.map((product) => product.category))];
@@ -88,6 +90,7 @@ export default function App() {
       (product) =>
         selectedCategory === "all" || product.category === selectedCategory,
     )
+    .filter((product) => !inStockOnly || product.inStockOnly)
     .sort((a, b) =>
       selectedSorting === "high"
         ? b.price - a.price
@@ -168,6 +171,8 @@ export default function App() {
             <input
               type="checkbox"
               className="size-6 shrink-0 accent-[#204211]"
+              checked={inStockOnly}
+              onChange={(e) => setInStockOnly(e.target.checked)}
             />
             In stock only
           </label>
