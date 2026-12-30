@@ -1,5 +1,6 @@
 import { ChevronDown, Search } from "lucide-react";
 import { useEffect, useState } from "react";
+import { CatalogEmpty, CatalogError, CatalogLoading } from "./CatalogStates";
 
 const controlClass =
   "h-[52px] w-full rounded-[9px] border border-[#a1a1a1] text-lg outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#204211] xl:text-xl";
@@ -43,10 +44,15 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedSorting, setSelectedSorting] = useState("default");
   const [inStockOnly, setInStockOnly] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     async function getData() {
       try {
+        setLoading(true);
+        setIsError(false);
         const response = await fetch(URL);
         if (!response.ok) {
           throw new Error(`Response status: ${response.status}`);
@@ -67,11 +73,14 @@ export default function App() {
         );
       } catch (error) {
         console.error(error.message);
+        setIsError(true);
+      } finally {
+        setLoading(false);
       }
     }
 
     getData();
-  }, []);
+  }, [retry]);
 
   const handleResetFilters = () => {
     setSearchText("");
@@ -90,7 +99,7 @@ export default function App() {
       (product) =>
         selectedCategory === "all" || product.category === selectedCategory,
     )
-    .filter((product) => !inStockOnly || product.inStockOnly)
+    .filter((product) => !inStockOnly || product.inStock)
     .sort((a, b) =>
       selectedSorting === "high"
         ? b.price - a.price
@@ -186,14 +195,24 @@ export default function App() {
         </div>
       </div>
 
-      <p className="mt-6 mb-5.5 text-xl sm:text-2xl">
-        Showing {filteredProducts.length} products
-      </p>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {filteredProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </ul>
+      {!loading && !isError && (
+        <p className="mt-6 mb-5.5 text-xl sm:text-2xl">
+          Showing {filteredProducts.length} products
+        </p>
+      )}
+      {loading ? (
+        <CatalogLoading />
+      ) : isError ? (
+        <CatalogError onRetry={() => setRetry((prev) => prev + 1)} />
+      ) : filteredProducts.length === 0 ? (
+        <CatalogEmpty />
+      ) : (
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
