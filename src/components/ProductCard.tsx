@@ -1,12 +1,16 @@
+import type { Product } from "../types/product";
+
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
 });
 
-export default function ProductCard({ product }) {
+type ProductCardProps = { product: Product };
+
+export default function ProductCard({ product }: ProductCardProps) {
   return (
     <li className="flex min-w-0 flex-col border-b border-line">
-      <div className="aspect-[4/3] overflow-hidden rounded-sm bg-photo">
+      <div className="aspect-4/3 overflow-hidden rounded-sm bg-photo">
         <img
           src={product.image}
           alt=""
@@ -25,7 +29,9 @@ export default function ProductCard({ product }) {
           <p className="text-base font-semibold tabular-nums text-pine sm:text-lg">
             {currency.format(product.price)}
           </p>
-          <span className={`text-xs font-medium sm:text-sm ${product.inStock ? "text-leaf" : "text-muted"}`}>
+          <span
+            className={`text-xs font-medium sm:text-sm ${product.inStock ? "text-leaf" : "text-muted"}`}
+          >
             {product.inStock ? "In stock" : "Out of stock"}
           </span>
         </div>

@@ -38,7 +38,7 @@ export function CatalogLoading() {
   );
 }
 
-export function CatalogError({ onRetry }) {
+export function CatalogError({ onRetry }: { onRetry: () => void }) {
   return (
     <div className={panelClass}>
       <div role="alert">

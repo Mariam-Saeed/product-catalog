@@ -1,7 +1,10 @@
+import type { Product } from "../types/product";
+import type { Filters } from "../types/filters";
+
 const filterProducts = (
-  products,
-  { searchText, selectedCategory, inStockOnly, selectedSorting },
-) =>
+  products: Product[],
+  { searchText, selectedCategory, inStockOnly, selectedSorting }: Filters,
+): Product[] =>
   products
     .filter((product) =>
       product.title.toLowerCase().includes(searchText.trim().toLowerCase()),
