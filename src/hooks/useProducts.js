@@ -9,16 +9,21 @@ export default function useProducts() {
   const [retry, setRetry] = useState(0);
 
   useEffect(() => {
+    const controller = new AbortController();
     async function getData() {
       try {
         setLoading(true);
         setIsError(false);
-        const response = await fetch(URL);
+        const response = await fetch(URL, {
+          signal: controller.signal,
+        });
         if (!response.ok) {
           throw new Error(`Response status: ${response.status}`);
         }
 
         const result = await response.json();
+
+        if (controller.signal.aborted) return;
         setProducts(
           result.products.map((product) => {
             return {
@@ -32,14 +37,20 @@ export default function useProducts() {
           }),
         );
       } catch (error) {
-        console.error(error.message);
+        if (error.name === "AbortError") return;
         setIsError(true);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
 
     getData();
+
+    return () => {
+      controller.abort();
+    };
   }, [retry]);
 
   const retryFetch = () => {
