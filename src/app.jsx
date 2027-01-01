@@ -34,38 +34,44 @@ export default function App() {
   });
 
   return (
-    <main className="mx-auto w-full max-w-[1600px] px-4 pt-3 pb-4 sm:px-6 xl:px-10.5">
-      <h1 className="text-4xl leading-[1.15] font-extrabold tracking-tight sm:text-[52px]">
-        Product catalog
-      </h1>
+    <main>
+      <header className="bg-pine text-white">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-11 lg:px-10 lg:py-14">
+          <h1 className="font-serif text-4xl leading-none tracking-tight sm:text-5xl lg:text-6xl">
+            Product catalog
+          </h1>
+        </div>
+      </header>
 
-      <CatalogFilters
-        categories={categories}
-        onResetFilters={handleResetFilters}
-        searchText={searchText}
-        onSearchChange={setSearchText}
-        selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
-        selectedSorting={selectedSorting}
-        onSortChange={setSelectedSorting}
-        inStockOnly={inStockOnly}
-        onStockChange={setInStockOnly}
-      />
+      <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-8 sm:pb-16 lg:px-10">
+        <CatalogFilters
+          categories={categories}
+          onResetFilters={handleResetFilters}
+          searchText={searchText}
+          onSearchChange={setSearchText}
+          selectedCategory={selectedCategory}
+          onCategoryChange={setSelectedCategory}
+          selectedSorting={selectedSorting}
+          onSortChange={setSelectedSorting}
+          inStockOnly={inStockOnly}
+          onStockChange={setInStockOnly}
+        />
 
-      {!loading && !isError && (
-        <p className="mt-6 mb-5.5 text-xl sm:text-2xl">
-          Showing {filteredProducts.length} products
-        </p>
-      )}
-      {loading ? (
-        <CatalogLoading />
-      ) : isError ? (
-        <CatalogError onRetry={retryFetch} />
-      ) : filteredProducts.length === 0 ? (
-        <CatalogEmpty />
-      ) : (
-        <ProductGrid products={filteredProducts} />
-      )}
+        {!loading && !isError && (
+          <p role="status" className="mb-4 text-sm font-medium tabular-nums text-muted sm:mb-5">
+            Showing {filteredProducts.length} products
+          </p>
+        )}
+        {loading ? (
+          <CatalogLoading />
+        ) : isError ? (
+          <CatalogError onRetry={retryFetch} />
+        ) : filteredProducts.length === 0 ? (
+          <CatalogEmpty />
+        ) : (
+          <ProductGrid products={filteredProducts} />
+        )}
+      </div>
     </main>
   );
 }

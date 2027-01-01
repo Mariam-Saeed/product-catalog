@@ -1,34 +1,29 @@
 import { CircleAlert, PackageSearch } from "lucide-react";
 
-const panelClass =
-  "rounded-[10px] border border-[#a1a1a1] bg-white px-4 py-10 text-center sm:px-8 sm:py-14";
-const iconClass =
-  "mx-auto mb-4 grid size-12 place-items-center rounded-lg bg-[#d8eace] text-[#204211]";
-const headingClass = "text-[21px] leading-tight font-bold";
-const descriptionClass = "mx-auto mt-2 max-w-md text-[#626262]";
+const panelClass = "border border-line bg-white px-6 py-12 text-center sm:py-16";
+const iconClass = "mx-auto mb-4 size-7 text-leaf";
+const headingClass = "font-serif text-2xl leading-tight text-pine sm:text-3xl";
+const descriptionClass = "mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted sm:text-base";
 
 export function CatalogLoading() {
   return (
     <div>
-      <p role="status" className="mb-5.5 text-xl sm:text-2xl">
+      <p role="status" className="mb-4 text-sm font-medium text-muted sm:mb-5">
         Loading products…
       </p>
       <ul
         aria-hidden="true"
-        className="grid grid-cols-1 gap-4 motion-safe:animate-pulse sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        className="grid grid-cols-1 gap-x-4 gap-y-6 motion-safe:animate-pulse min-[24rem]:grid-cols-2 md:grid-cols-3 md:gap-x-6 md:gap-y-8 xl:grid-cols-4"
       >
         {[1, 2, 3, 4].map((placeholder) => (
-          <li
-            key={placeholder}
-            className="min-w-0 rounded-[10px] border border-[#a1a1a1] bg-white p-1"
-          >
-            <div className="aspect-[1.36] rounded-md bg-[#e9e9e9]" />
-            <div className="px-3.75 pt-2 pb-3.5">
-              <div className="h-6 w-20 rounded-sm bg-[#e9e9e9]" />
-              <div className="mt-1 h-5 w-3/4 rounded-sm bg-[#e9e9e9]" />
-              <div className="flex items-center justify-between gap-2 pt-3.5">
-                <div className="h-6 w-14 rounded-sm bg-[#e9e9e9]" />
-                <div className="h-7.5 w-20 rounded-lg bg-[#d8eace]" />
+          <li key={placeholder} className="min-w-0 border-b border-line md:last:hidden xl:last:block">
+            <div className="aspect-[4/3] rounded-sm bg-photo" />
+            <div className="pt-3 pb-4 sm:pt-4 sm:pb-5">
+              <div className="my-0.5 h-3 w-16 rounded-sm bg-line sm:my-1" />
+              <div className="mt-2 h-4 w-4/5 rounded-sm bg-line sm:h-5" />
+              <div className="mt-3 flex flex-wrap justify-between gap-x-3 gap-y-1">
+                <div className="h-5 w-12 rounded-sm bg-line sm:h-6" />
+                <div className="h-4 w-16 rounded-sm bg-line" />
               </div>
             </div>
           </li>
@@ -40,14 +35,14 @@ export function CatalogLoading() {
 
 export function CatalogError({ onRetry }) {
   return (
-    <div role="alert" className={panelClass}>
-      <div aria-hidden="true" className={iconClass}>
-        <CircleAlert className="size-6" />
+    <div className={panelClass}>
+      <div role="alert">
+        <CircleAlert aria-hidden="true" className={iconClass} strokeWidth={1.5} />
+        <h2 className={headingClass}>Couldn’t load products</h2>
       </div>
-      <h2 className={headingClass}>Couldn’t load products</h2>
       <button
         type="button"
-        className="mt-5 h-13 rounded-[9px] border-2 border-[#204211] px-4 text-lg font-bold text-[#204211] outline-offset-2 focus-visible:outline-2 xl:px-5 xl:text-xl 2xl:px-8"
+        className="mt-5 min-h-11 cursor-pointer rounded-sm bg-pine px-5 text-sm font-semibold text-white outline-offset-2 hover:bg-leaf focus-visible:outline-2 focus-visible:outline-leaf"
         onClick={onRetry}
       >
         Try again
@@ -59,9 +54,7 @@ export function CatalogError({ onRetry }) {
 export function CatalogEmpty() {
   return (
     <div role="status" className={panelClass}>
-      <div aria-hidden="true" className={iconClass}>
-        <PackageSearch className="size-6" />
-      </div>
+      <PackageSearch aria-hidden="true" className={iconClass} strokeWidth={1.5} />
       <h2 className={headingClass}>No products found</h2>
       <p className={descriptionClass}>
         Try a different search or adjust your filters.

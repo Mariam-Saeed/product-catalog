@@ -5,22 +5,27 @@ const currency = new Intl.NumberFormat("en-US", {
 
 export default function ProductCard({ product }) {
   return (
-    <li className="flex min-w-0 flex-col rounded-[10px] border border-[#a1a1a1] bg-white p-1">
-      <img
-        src={product.image}
-        alt=""
-        className="aspect-[1.36] w-full rounded-md bg-[#e9e9e9] object-cover"
-      />
-      <div className="flex flex-1 flex-col px-3.75 pt-2 pb-3.5">
-        <p className="capitalize">{product.category}</p>
-        <h2 className="text-[21px] leading-tight font-bold">{product.title}</h2>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-3.5">
-          <p className="text-2xl font-bold text-[#204211]">
+    <li className="flex min-w-0 flex-col border-b border-line">
+      <div className="aspect-[4/3] overflow-hidden rounded-sm bg-photo">
+        <img
+          src={product.image}
+          alt=""
+          decoding="async"
+          className="h-full w-full object-contain p-2 sm:p-3"
+        />
+      </div>
+      <div className="flex flex-1 flex-col pt-3 pb-4 sm:pt-4 sm:pb-5">
+        <p className="text-xs font-medium text-muted capitalize sm:text-sm">
+          {product.category}
+        </p>
+        <h2 className="mt-1 text-base leading-snug font-semibold wrap-break-word sm:text-lg">
+          {product.title}
+        </h2>
+        <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-3">
+          <p className="text-base font-semibold tabular-nums text-pine sm:text-lg">
             {currency.format(product.price)}
           </p>
-          <span
-            className={`rounded-lg px-3.5 py-1 leading-5.5 ${product.inStock ? "bg-[#d8eace] text-[#132d0d]" : "bg-[#e5e5e5]"}`}
-          >
+          <span className={`text-xs font-medium sm:text-sm ${product.inStock ? "text-leaf" : "text-muted"}`}>
             {product.inStock ? "In stock" : "Out of stock"}
           </span>
         </div>
