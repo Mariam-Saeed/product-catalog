@@ -9,10 +9,12 @@ import CatalogFilters from "./components/CatalogFilters";
 import filterProducts from "./utils/filterProducts";
 import useProducts from "./hooks/useProducts";
 
+import type { SortOrder } from "./types/filters";
+
 export default function App() {
   const [searchText, setSearchText] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [selectedSorting, setSelectedSorting] = useState("default");
+  const [selectedSorting, setSelectedSorting] = useState<SortOrder>("default");
   const [inStockOnly, setInStockOnly] = useState(false);
 
   const { products, status, retryFetch } = useProducts();

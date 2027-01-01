@@ -5,25 +5,20 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
-const javascriptFiles = '**/*.{js,jsx}'
-const typescriptFiles = '**/*.{ts,tsx}'
-
 export default defineConfig([
   globalIgnores(['dist']),
   {
-    files: [javascriptFiles],
+    files: ['eslint.config.js', 'vite.config.js'],
     extends: [js.configs.recommended],
-    languageOptions: {
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
   },
   {
-    files: [typescriptFiles],
-    extends: [js.configs.recommended, tseslint.configs.recommended],
-  },
-  {
-    files: [javascriptFiles, typescriptFiles],
-    extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
+    files: ['src/**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
     languageOptions: {
       globals: globals.browser,
     },
