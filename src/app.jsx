@@ -6,6 +6,7 @@ import {
 } from "./components/CatalogStates";
 import ProductGrid from "./components/ProductGrid";
 import CatalogFilters from "./components/CatalogFilters";
+import filterProducts from "./utils/filterProducts";
 
 const URL = "https://dummyjson.com/products";
 
@@ -62,22 +63,12 @@ export default function App() {
 
   const categories = [...new Set(products.map((product) => product.category))];
 
-  const filteredProducts = products
-    .filter((product) =>
-      product.title.toLowerCase().includes(searchText.trim().toLowerCase()),
-    )
-    .filter(
-      (product) =>
-        selectedCategory === "all" || product.category === selectedCategory,
-    )
-    .filter((product) => !inStockOnly || product.inStock)
-    .sort((a, b) =>
-      selectedSorting === "high"
-        ? b.price - a.price
-        : selectedSorting === "low"
-          ? a.price - b.price
-          : 0,
-    );
+  const filteredProducts = filterProducts(products, {
+    searchText,
+    selectedCategory,
+    inStockOnly,
+    selectedSorting,
+  });
 
   return (
     <main className="mx-auto w-full max-w-[1600px] px-4 pt-3 pb-4 sm:px-6 xl:px-10.5">
