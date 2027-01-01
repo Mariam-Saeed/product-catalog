@@ -4,16 +4,14 @@ const URL = "https://dummyjson.com/products";
 
 export default function useProducts() {
   const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
+  const [status, setStatus] = useState("loading");
   const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
     async function getData() {
       try {
-        setLoading(true);
-        setIsError(false);
+        setStatus("loading");
         const response = await fetch(URL, {
           signal: controller.signal,
         });
@@ -36,12 +34,10 @@ export default function useProducts() {
             };
           }),
         );
-      } catch (error) {
-        if (error.name === "AbortError") return;
-        setIsError(true);
-      } finally {
+        setStatus("success");
+      } catch {
         if (!controller.signal.aborted) {
-          setLoading(false);
+          setStatus("error");
         }
       }
     }
@@ -57,5 +53,5 @@ export default function useProducts() {
     setRetry((prev) => prev + 1);
   };
 
-  return { products, loading, isError, retryFetch };
+  return { products, status, retryFetch };
 }

@@ -15,7 +15,7 @@ export default function App() {
   const [selectedSorting, setSelectedSorting] = useState("default");
   const [inStockOnly, setInStockOnly] = useState(false);
 
-  const { products, loading, isError, retryFetch } = useProducts();
+  const { products, status, retryFetch } = useProducts();
 
   const handleResetFilters = () => {
     setSearchText("");
@@ -57,14 +57,17 @@ export default function App() {
           onStockChange={setInStockOnly}
         />
 
-        {!loading && !isError && (
-          <p role="status" className="mb-4 text-sm font-medium tabular-nums text-muted sm:mb-5">
+        {status === "success" && (
+          <p
+            role="status"
+            className="mb-4 text-sm font-medium tabular-nums text-muted sm:mb-5"
+          >
             Showing {filteredProducts.length} products
           </p>
         )}
-        {loading ? (
+        {status === "loading" ? (
           <CatalogLoading />
-        ) : isError ? (
+        ) : status === "error" ? (
           <CatalogError onRetry={retryFetch} />
         ) : filteredProducts.length === 0 ? (
           <CatalogEmpty />
