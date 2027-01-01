@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   CatalogEmpty,
   CatalogError,
@@ -7,52 +7,15 @@ import {
 import ProductGrid from "./components/ProductGrid";
 import CatalogFilters from "./components/CatalogFilters";
 import filterProducts from "./utils/filterProducts";
-
-const URL = "https://dummyjson.com/products";
+import useProducts from "./hooks/useProducts";
 
 export default function App() {
-  const [products, setProducts] = useState([]);
   const [searchText, setSearchText] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedSorting, setSelectedSorting] = useState("default");
   const [inStockOnly, setInStockOnly] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [isError, setIsError] = useState(false);
-  const [retry, setRetry] = useState(0);
 
-  useEffect(() => {
-    async function getData() {
-      try {
-        setLoading(true);
-        setIsError(false);
-        const response = await fetch(URL);
-        if (!response.ok) {
-          throw new Error(`Response status: ${response.status}`);
-        }
-
-        const result = await response.json();
-        setProducts(
-          result.products.map((product) => {
-            return {
-              id: product.id,
-              title: product.title,
-              category: product.category,
-              price: product.price,
-              inStock: product.stock > 0,
-              image: product.thumbnail,
-            };
-          }),
-        );
-      } catch (error) {
-        console.error(error.message);
-        setIsError(true);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    getData();
-  }, [retry]);
+  const { products, loading, isError, retryFetch } = useProducts();
 
   const handleResetFilters = () => {
     setSearchText("");
@@ -97,7 +60,7 @@ export default function App() {
       {loading ? (
         <CatalogLoading />
       ) : isError ? (
-        <CatalogError onRetry={() => setRetry((prev) => prev + 1)} />
+        <CatalogError onRetry={retryFetch} />
       ) : filteredProducts.length === 0 ? (
         <CatalogEmpty />
       ) : (
