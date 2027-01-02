@@ -67,7 +67,7 @@ export default function App() {
             Showing {filteredProducts.length} products
           </p>
         )}
-        {status === "loading" ? (
+        {status === "pending" ? (
           <CatalogLoading />
         ) : status === "error" ? (
           <CatalogError onRetry={retryFetch} />
